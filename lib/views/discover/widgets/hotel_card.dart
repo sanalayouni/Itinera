@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:itinera/core/app_colors.dart';
+import 'package:itinera/core/glass_container.dart';
 import 'package:itinera/data/models/hotel.dart';
 
 class HotelCard extends StatelessWidget {
@@ -17,14 +18,14 @@ class HotelCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GlassContainer(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
+            color: Colors.black.withValues(alpha: 0.8),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),

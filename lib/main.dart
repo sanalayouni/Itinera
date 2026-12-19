@@ -6,7 +6,7 @@ import 'package:itinera/data/services/serpapi_service.dart';
 import 'package:itinera/viewmodels/discover_viewmodel.dart';
 import 'package:itinera/views/discover/discover_screen.dart';
 import 'package:provider/provider.dart';
-
+import 'package:itinera/views/main/main_shell.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: '.env');
@@ -29,7 +29,7 @@ class ItineraApp extends StatelessWidget {
           colorSchemeSeed: AppColors.primary,
           useMaterial3: true,
         ),
-        home: const DiscoverScreen(),
+        home: const MainShell(),
       ),
     );
   }

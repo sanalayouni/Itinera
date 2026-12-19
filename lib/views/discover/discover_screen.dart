@@ -9,9 +9,7 @@ class DiscoverScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
+      return SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: const [
@@ -34,8 +32,8 @@ class DiscoverScreen extends StatelessWidget {
             _HotelsSection(),
           ],
         ),
-      ),
-    );
+      );
+    
   }
 }
 
