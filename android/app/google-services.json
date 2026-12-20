@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "766614913128",
+    "project_id": "itinera-57922",
+    "storage_bucket": "itinera-57922.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:766614913128:android:52f8f176e6f9541062fbdd",
+        "android_client_info": {
+          "package_name": "com.example.itinera"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDARODOAIi2PmgMHrpqm82Ljqnr88lwGSI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -7,9 +7,14 @@ import 'package:itinera/viewmodels/discover_viewmodel.dart';
 import 'package:itinera/views/discover/discover_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:itinera/views/main/main_shell.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: '.env');
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const ItineraApp());
 }
 
