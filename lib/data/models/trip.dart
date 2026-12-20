@@ -43,6 +43,12 @@ class Trip {
         'preferences': preferences,
         'imageUrl': imageUrl,
       };
+        String get city => destination.split(',').first.trim();
+
+  String get country {
+    final parts = destination.split(',');
+    return parts.length > 1 ? parts.skip(1).join(',').trim() : '';
+  }
 
   /// Firestore document -> object. The id comes from the document itself.
   factory Trip.fromMap(String id, Map<String, dynamic> map) {
