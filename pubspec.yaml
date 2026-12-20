@@ -39,6 +39,7 @@ dependencies:
   flutter_dotenv: ^6.0.2
   url_launcher: ^6.3.3
   cached_network_image: ^4.1.2
+  google_fonts: ^9.0.0
 
 dev_dependencies:
   flutter_test:
