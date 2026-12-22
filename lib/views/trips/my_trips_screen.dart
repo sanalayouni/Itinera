@@ -7,6 +7,7 @@ import 'package:itinera/viewmodels/discover_viewmodel.dart'; // LoadStatus
 import 'package:itinera/viewmodels/trip_viewmodel.dart';
 import 'package:itinera/views/trips/widgets/trip_card.dart';
 import 'package:provider/provider.dart';
+import 'package:itinera/views/trips/trip_form_screen.dart';
 
 class MyTripsScreen extends StatefulWidget {
   const MyTripsScreen({super.key});
@@ -84,7 +85,11 @@ class _MyTripsScreenState extends State<MyTripsScreen> {
               ),
               FilledButton.icon(
                 onPressed: () {
-                  // TODO: open the Plan a Trip form (next step)
+                  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => const TripFormScreen()),
+  );
+                  
                 },
                 icon: const Icon(Icons.add, size: 18),
                 label: const Text('Add Trip'),
@@ -149,6 +154,10 @@ class _MyTripsScreenState extends State<MyTripsScreen> {
                 child: TripCard(
                   trip: trip,
                   onEdit: () {
+                    Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => TripFormScreen(trip: trip)),
+  );
                     // TODO: open the form in edit mode (next step)
                   },
                   onDelete: () => _confirmDelete(trip),
