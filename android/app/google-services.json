@@ -12,7 +12,20 @@
           "package_name": "com.example.itinera"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "766614913128-pfjrap0jjlof08vbqjcb3c5n8p3u0tuu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.itinera",
+            "certificate_hash": "e98d033a33df89dcd2071554a762da28f57e7993"
+          }
+        },
+        {
+          "client_id": "766614913128-7kimuv2fkfroc2l8voso19j4jhhsrclb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDARODOAIi2PmgMHrpqm82Ljqnr88lwGSI"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "766614913128-7kimuv2fkfroc2l8voso19j4jhhsrclb.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "766614913128-rtms7r3l2a85dcvjjr9m76eqd7m2mu2e.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.itinera"
+              }
+            }
+          ]
         }
       }
     }

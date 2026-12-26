@@ -5,10 +5,12 @@ import 'package:itinera/core/app_colors.dart';
 import 'package:itinera/data/repositories/discover_repository.dart';
 import 'package:itinera/data/repositories/firestore_trip_repository.dart';
 import 'package:itinera/data/services/serpapi_service.dart';
+import 'package:itinera/login/sign_up.dart';
 import 'package:itinera/viewmodels/discover_viewmodel.dart';
 import 'package:itinera/viewmodels/trip_viewmodel.dart';
 import 'package:itinera/views/main/main_shell.dart';
 import 'package:provider/provider.dart';
+
 
 import 'firebase_options.dart';
 
