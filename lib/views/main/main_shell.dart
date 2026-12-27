@@ -3,7 +3,7 @@ import 'package:itinera/core/app_colors.dart';
 import 'package:itinera/views/discover/discover_screen.dart';
 import 'package:itinera/views/main/widgets/app_bottom_nav_bar.dart';
 import 'package:itinera/views/trips/my_trips_screen.dart';
-
+import 'package:itinera/views/profile/profile_screen.dart';
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -19,7 +19,7 @@ class _MainShellState extends State<MainShell> {
     DiscoverScreen(),
     MyTripsScreen(),
     _PlaceholderPage('Expenses'),
-    _PlaceholderPage('Profile'),
+     ProfileScreen(),
   ];
 
   @override
