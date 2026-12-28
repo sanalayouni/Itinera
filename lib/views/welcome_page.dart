@@ -76,16 +76,7 @@ class WelcomePage extends StatelessWidget {
   Widget _header() {
     return Row(
       children: [
-        const CircleAvatar(
-          radius: 16,
-          backgroundColor: _teal,
-          child: Icon(Icons.water, size: 18, color: Colors.white),
-        ),
-        const SizedBox(width: 8),
-        Text('TripMate',
-            style: GoogleFonts.playfairDisplay(
-                fontSize: 18, fontWeight: FontWeight.w700, color: _ink)),
-        const Spacer(),
+       
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
@@ -112,44 +103,7 @@ class WelcomePage extends StatelessWidget {
               errorBuilder: (_, __, ___) =>
                   const ColoredBox(color: Color(0xFFB8D4E0)),
             ),
-            Positioned(
-              left: 12,
-              right: 12,
-              bottom: 12,
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.85),
-                    borderRadius: BorderRadius.circular(16)),
-                child: const Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 14,
-                      backgroundColor: Color(0xFFE3F3FA),
-                      child: Icon(Icons.sailing, size: 16, color: _teal),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Santorini, Greece',
-                              style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                  color: _ink)),
-                          Text('5-day coastal itinerary',
-                              style: TextStyle(
-                                  fontSize: 11, color: Colors.blueGrey)),
-                        ],
-                      ),
-                    ),
-                    Text('Jun 12–17',
-                        style: TextStyle(fontSize: 11, color: _teal)),
-                  ],
-                ),
-              ),
-            ),
+           
           ],
         ),
       ),

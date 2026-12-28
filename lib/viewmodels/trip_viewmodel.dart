@@ -66,4 +66,11 @@ class TripViewModel extends ChangeNotifier {
     _subscription?.cancel(); // stop listening when the ViewModel is destroyed
     super.dispose();
   }
+    /// Returns the trip with this id, or null if it does not exist (anymore).
+  Trip? tripById(String id) {
+    for (final trip in _trips) {
+      if (trip.id == id) return trip;
+    }
+    return null;
+  }
 }

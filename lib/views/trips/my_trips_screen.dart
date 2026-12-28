@@ -8,7 +8,7 @@ import 'package:itinera/viewmodels/trip_viewmodel.dart';
 import 'package:itinera/views/trips/widgets/trip_card.dart';
 import 'package:provider/provider.dart';
 import 'package:itinera/views/trips/trip_form_screen.dart';
-
+import 'package:itinera/views/trips/trip_details_screen.dart';
 class MyTripsScreen extends StatefulWidget {
   const MyTripsScreen({super.key});
 
@@ -151,16 +151,20 @@ class _MyTripsScreenState extends State<MyTripsScreen> {
             for (final trip in trips)
               Padding(
                 padding: const EdgeInsets.only(bottom: 14),
-                child: TripCard(
-                  trip: trip,
-                  onEdit: () {
-                    Navigator.push(
-    context,
-    MaterialPageRoute(builder: (_) => TripFormScreen(trip: trip)),
-  );
-                    // TODO: open the form in edit mode (next step)
-                  },
-                  onDelete: () => _confirmDelete(trip),
+                                child: GestureDetector(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => TripDetailsScreen(tripId: trip.id),
+                    ),
+                  ),
+                  child: TripCard(
+                    trip: trip,
+                    onEdit: () {
+                      // TODO: open the form in edit mode
+                    },
+                    onDelete: () => _confirmDelete(trip),
+                  ),
                 ),
               ),
           ],
