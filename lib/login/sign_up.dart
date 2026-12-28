@@ -9,8 +9,8 @@ const _border = Color(0xFFE3ECEF);
 const _muted = Color(0xFF5F6F76);
 
 class SignUpPage extends StatefulWidget {
-  const SignUpPage({super.key});
-
+const SignUpPage({super.key, this.initialSignIn = true});
+final bool initialSignIn;
   @override
   State<SignUpPage> createState() => _SignUpPageState();
 }
@@ -21,7 +21,7 @@ class _SignUpPageState extends State<SignUpPage> {
   final _email = TextEditingController();
   final _password = TextEditingController();
 
-  bool _isSignIn = true;
+  late bool _isSignIn = widget.initialSignIn;
   bool _obscure = true;
   bool _loading = false;
 

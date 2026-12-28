@@ -16,6 +16,7 @@ import 'package:provider/provider.dart';
 import 'package:itinera/data/repositories/cloudinary_photo_repository.dart';
 import 'package:itinera/data/services/image_upload_service.dart';
 import 'firebase_options.dart';
+import 'package:itinera/views/welcome_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,7 +51,7 @@ class ItineraApp extends StatelessWidget {
               colorSchemeSeed: AppColors.primary,
               useMaterial3: true,
             ),
-            home: user == null ? const SignUpPage() : const MainShell(),
+           home: user == null ? const WelcomePage() : const MainShell(),
           );
 
           if (user == null) return app;
