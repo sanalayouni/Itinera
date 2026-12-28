@@ -5,8 +5,10 @@ import 'package:itinera/core/app_colors.dart';
 import 'package:itinera/core/money.dart';
 import 'package:itinera/core/pill_tab_bar.dart';
 import 'package:itinera/core/trip_image.dart';
+import 'package:itinera/data/models/saved_plan.dart';
 import 'package:itinera/data/models/trip.dart';
 import 'package:itinera/viewmodels/trip_viewmodel.dart';
+import 'package:itinera/views/trips/itinerary_screen.dart';
 import 'package:provider/provider.dart';
 
 class TripDetailsScreen extends StatefulWidget {
@@ -21,11 +23,28 @@ class TripDetailsScreen extends StatefulWidget {
 class _TripDetailsScreenState extends State<TripDetailsScreen> {
   static const _tabs = ['Overview', 'Itinerary', 'Expenses'];
   int _tab = 0;
+  SavedPlan? _savedPlan; // null until the user saves a plan
 
   void _comingSoon(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)),
     );
+  }
+
+  // Opens the itinerary screen and waits for the saved plan.
+  Future<void> _openItinerary({required Trip trip}) async {
+    final plan = await Navigator.push<SavedPlan>(
+      context,
+      MaterialPageRoute(builder: (_) => ItineraryScreen(trip: trip)),
+    );
+
+    // plan is null if the user just pressed back
+    if (plan != null && mounted) {
+      setState(() {
+        _savedPlan = plan;
+        _tab = 1;
+      });
+    }
   }
 
   @override
@@ -54,19 +73,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                SizedBox(
-                  width: double.infinity,
-                  height: 52,
-                  child: FilledButton.icon(
-                    onPressed: () => _comingSoon('Itinerary generation is coming soon'),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      shape: const StadiumBorder(),
-                    ),
-                    icon: const Icon(Icons.auto_awesome, size: 20),
-                    label: const Text('Generate AI Itinerary'),
-                  ),
-                ),
+                _GenerateButton(onPressed: () => _openItinerary(trip: trip)),
                 const SizedBox(height: 16),
                 PillTabBar(
                   tabs: _tabs,
@@ -76,19 +83,79 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                 const SizedBox(height: 16),
                 if (_tab == 0)
                   _Overview(trip: trip)
+                else if (_tab == 1)
+                  _SavedItinerary(plan: _savedPlan)
                 else
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 40),
-                    child: Text(
-                      'Coming soon',
-                      style: TextStyle(color: AppColors.textGrey),
-                    ),
-                  ),
+                  const _EmptyMessage('Coming soon'),
               ],
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+// The content of the Itinerary tab.
+class _SavedItinerary extends StatelessWidget {
+  const _SavedItinerary({required this.plan});
+
+  final SavedPlan? plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final saved = plan;
+    if (saved == null) return const _EmptyMessage('No itinerary yet');
+
+    return Column(
+      children: [
+        _tile(
+          Icons.flight,
+          saved.ticket.airline,
+          '${saved.ticket.departure} → ${saved.ticket.arrival}',
+          saved.ticket.price,
+        ),
+        _tile(
+          Icons.hotel,
+          saved.stay.name,
+          '★ ${saved.stay.rating}',
+          '${saved.stay.price} / night',
+        ),
+        for (final activity in saved.activities)
+          _tile(
+            Icons.explore_outlined,
+            activity.title,
+            activity.location,
+            activity.price,
+          ),
+      ],
+    );
+  }
+
+  Widget _tile(IconData icon, String title, String subtitle, String price) {
+    return Card(
+      color: Colors.white,
+      elevation: 0,
+      child: ListTile(
+        leading: Icon(icon, color: AppColors.primary),
+        title: Text(title),
+        subtitle: Text(subtitle),
+        trailing: Text(price),
+      ),
+    );
+  }
+}
+
+class _EmptyMessage extends StatelessWidget {
+  const _EmptyMessage(this.message);
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 40),
+      child: Text(message, style: const TextStyle(color: AppColors.textGrey)),
     );
   }
 }
@@ -201,6 +268,30 @@ class _Hero extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// The button that opens the itinerary screen.
+class _GenerateButton extends StatelessWidget {
+  const _GenerateButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 52,
+      child: FilledButton.icon(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          shape: const StadiumBorder(),
+        ),
+        icon: const Icon(Icons.auto_awesome, size: 20),
+        label: const Text('Generate AI Itinerary'),
       ),
     );
   }
